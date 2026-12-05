@@ -14,7 +14,7 @@
  *  limitations under the License.
  */
 
-import {SerializeOptions, serialize} from 'cookie'
+import {type SerializeOptions, serialize} from 'cookie'
 import {getEncryptedCookie} from './cookieEncrypter.js'
 import OAuthAgentConfiguration from './oauthAgentConfiguration.js'
 import {getATCookieName, getRTCookieName, getIDCookieName} from './cookieName.js'

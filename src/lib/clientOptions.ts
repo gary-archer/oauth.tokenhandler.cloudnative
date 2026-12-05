@@ -14,7 +14,7 @@
  *  limitations under the License.
  */
 
-import {ExtraParam} from './extraParams.js';
+import type {ExtraParam} from './extraParams.js';
 
 export interface ClientOptions {
     extraParams: ExtraParam[];

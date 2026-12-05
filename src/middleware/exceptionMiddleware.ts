@@ -14,7 +14,7 @@
  *  limitations under the License.
  */
 
-import {NextFunction, Request, Response} from 'express';
+import type {NextFunction, Request, Response} from 'express';
 import {config} from '../config.js'
 import {getCookiesForUnset } from'../lib/index.js';
 import {OAuthAgentException, UnhandledException} from '../lib/exceptions/index.js'

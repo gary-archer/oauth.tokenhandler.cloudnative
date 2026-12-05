@@ -15,7 +15,7 @@
  */
 
 import crypto from 'crypto'
-import {SerializeOptions, serialize} from 'cookie'
+import {type SerializeOptions, serialize} from 'cookie'
 import {CookieDecryptionException, InvalidCookieException} from '../lib/exceptions/index.js'
 
 const GCM_IV_SIZE = 12;

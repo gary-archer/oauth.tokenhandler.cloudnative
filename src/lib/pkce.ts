@@ -15,7 +15,7 @@
  */
 
 import crypto from 'crypto'
-import {SerializeOptions, serialize} from 'cookie'
+import {type SerializeOptions, serialize} from 'cookie'
 import {getTempLoginDataCookieName} from './cookieName.js'
 import {encryptCookie} from './cookieEncrypter.js'
 

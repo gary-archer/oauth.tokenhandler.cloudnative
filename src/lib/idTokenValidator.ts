@@ -14,7 +14,7 @@
  *  limitations under the License.
  */
 
-import {JWTPayload, jwtVerify, JWTVerifyGetKey, JWTVerifyOptions} from 'jose'
+import {type JWTPayload, jwtVerify, type JWTVerifyGetKey, type JWTVerifyOptions} from 'jose'
 import OAuthAgentConfiguration from './oauthAgentConfiguration.js'
 import InvalidIDTokenException from './exceptions/InvalidIDTokenException.js';
 

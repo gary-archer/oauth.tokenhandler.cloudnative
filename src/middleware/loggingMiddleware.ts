@@ -14,7 +14,7 @@
  *  limitations under the License.
  */
 
-import {NextFunction, Request, Response} from 'express'
+import type {NextFunction, Request, Response} from 'express'
 import {RequestLog} from './requestLog.js'
 
 export default function loggingMiddleware(

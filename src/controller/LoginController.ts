@@ -15,7 +15,7 @@
  */
 
 import express from 'express'
-import { JWTVerifyGetKey } from 'jose'
+import type { JWTVerifyGetKey } from 'jose'
 import {
     createAuthorizationRequest,
     handleAuthorizationResponse,

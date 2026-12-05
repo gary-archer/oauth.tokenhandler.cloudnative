@@ -28,7 +28,7 @@ import { getTempLoginDataCookie, getTempLoginDataCookieForUnset, generateRandomS
 import { getRTCookieName, getIDCookieName, getATCookieName, getTempLoginDataCookieName } from './cookieName.js'
 
 export {
-    ClientOptions,
+    type ClientOptions,
     OAuthAgentConfiguration,
     createAuthorizationRequest,
     handleAuthorizationResponse,

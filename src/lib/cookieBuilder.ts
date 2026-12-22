@@ -14,7 +14,7 @@
  *  limitations under the License.
  */
 
-import {type SerializeOptions, serialize} from 'cookie'
+import {type SetCookie, stringifySetCookie} from 'cookie'
 import {getEncryptedCookie} from './cookieEncrypter.js'
 import OAuthAgentConfiguration from './oauthAgentConfiguration.js'
 import {getATCookieName, getRTCookieName, getIDCookieName} from './cookieName.js'
@@ -74,13 +74,13 @@ function getCookiesForUnset(config: OAuthAgentConfiguration): string[] {
     }
 
     return [
-        serialize(getATCookieName(config.cookieNamePrefix), "", atCookieOptions),
-        serialize(getRTCookieName(config.cookieNamePrefix), "", rtCookieOptions),
-        serialize(getIDCookieName(config.cookieNamePrefix), "", idCookieOptions),
+        stringifySetCookie({...atCookieOptions, name: getATCookieName(config.cookieNamePrefix), value: ""}),
+        stringifySetCookie({...rtCookieOptions, name: getRTCookieName(config.cookieNamePrefix), value: ""}),
+        stringifySetCookie({...idCookieOptions, name: getIDCookieName(config.cookieNamePrefix), value: ""}),
     ]
 }
 
-function getCookieSerializeOptions(config: OAuthAgentConfiguration, type: string): SerializeOptions {
+function getCookieSerializeOptions(config: OAuthAgentConfiguration, type: string): Omit<SetCookie, "name" | "value"> {
 
     return {
         httpOnly: true,

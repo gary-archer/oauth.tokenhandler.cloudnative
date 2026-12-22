@@ -15,7 +15,7 @@
  */
 
 import crypto from 'crypto'
-import {type SerializeOptions, serialize} from 'cookie'
+import {type SetCookie, stringifySetCookie} from 'cookie'
 import {CookieDecryptionException, InvalidCookieException} from '../lib/exceptions/index.js'
 
 const GCM_IV_SIZE = 12;
@@ -76,8 +76,12 @@ function decryptCookie(encKeyHex: string, encryptedbase64value: string): string 
     }
 }
 
-function getEncryptedCookie(options: SerializeOptions, value: string, name: string, encKey: string): string {
-    return serialize(name, encryptCookie(encKey, value), options)
+function getEncryptedCookie(options: Omit<SetCookie, "name" | "value">, value: string, name: string, encKey: string): string {
+    return stringifySetCookie({
+        ...options,
+        name,
+        value: encryptCookie(encKey, value),
+    })
 }
 
 export { getEncryptedCookie, decryptCookie, encryptCookie };

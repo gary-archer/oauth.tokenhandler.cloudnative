@@ -15,7 +15,7 @@
  */
 
 import crypto from 'crypto'
-import {type SerializeOptions, serialize} from 'cookie'
+import {type SetCookie, stringifySetCookie} from 'cookie'
 import {getTempLoginDataCookieName} from './cookieName.js'
 import {encryptCookie} from './cookieEncrypter.js'
 
@@ -35,17 +35,25 @@ function generateHash(data: string): string {
     return hash.digest('base64url');
 }
 
-function getTempLoginDataCookie(codeVerifier: string, state: string, options: SerializeOptions, cookieNamePrefix: string, encKey: string): string {
-    return serialize(getTempLoginDataCookieName(cookieNamePrefix), encryptCookie(encKey, JSON.stringify({ codeVerifier, state })), options)
+function getTempLoginDataCookie(codeVerifier: string, state: string, options: Omit<SetCookie, "name" | "value">, cookieNamePrefix: string, encKey: string): string {
+    return stringifySetCookie({
+        ...options,
+        name: getTempLoginDataCookieName(cookieNamePrefix),
+        value: encryptCookie(encKey, JSON.stringify({ codeVerifier, state })),
+    })
 }
 
-function getTempLoginDataCookieForUnset(options: SerializeOptions, cookieNamePrefix: string): string {
+function getTempLoginDataCookieForUnset(options: Omit<SetCookie, "name" | "value">, cookieNamePrefix: string): string {
     const cookieOptions = {
         ...options,
         expires: new Date(Date.now() - DAY_MILLISECONDS)
     }
 
-    return serialize(getTempLoginDataCookieName(cookieNamePrefix), "", cookieOptions)
+    return stringifySetCookie({
+        ...cookieOptions,
+        name: getTempLoginDataCookieName(cookieNamePrefix),
+        value: "",
+    })
 }
 
 export {generateHash, generateRandomString, getTempLoginDataCookie, getTempLoginDataCookieForUnset}

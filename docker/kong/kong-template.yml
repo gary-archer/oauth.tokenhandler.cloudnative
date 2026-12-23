@@ -20,6 +20,7 @@ services:
     - bfflocal.authsamples-dev.com
     paths:
     - /
+    strip_path: true
   plugins:
   - name: cors
     config:

@@ -19,7 +19,7 @@ services:
     hosts:
     - bfflocal.authsamples-dev.com
     paths:
-    - /investments
+    - /
   plugins:
   - name: cors
     config:

@@ -13,7 +13,7 @@ services:
     - /oauth-agent
 
 - name: finalapi
-  url: https://api.authsamples-dev.com:446/investments
+  url: https://api.authsamples-dev.com:446/investments/
   routes:
   - name: finalapi-route
     hosts:

@@ -95,17 +95,17 @@ function getCookiePath(config: OAuthAgentConfiguration, type: string) {
     if (type === 'AT') {
         
         // You can control paths to which the access token cookie is sent
-        return config.apiCookieBasePath
+        return config.apiCookieBasePath 
 
     } else if (type === 'RT') {
         
         // The refresh token is sent infrequently - only to a particular endpoint
-        return config.endpointsPrefix + '/refresh'
+        return config.oauthAgentCookieBasePath + '/refresh'
 
     } else {
 
         // The ID token cookie and the temporary login cookie use the base path
-        return config.endpointsPrefix + '/'
+        return config.oauthAgentCookieBasePath
     }
 }
 

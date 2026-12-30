@@ -17,8 +17,6 @@
 import express from 'express'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
-import fs from 'fs'
-import https from 'https'
 import { createRemoteJWKSet } from 'jose'
 import {
     SessionController,
@@ -53,27 +51,10 @@ const controllers = {
 }
 
 for (const [path, controller] of Object.entries(controllers)) {
-    app.use(config.endpointsPrefix + path, controller.router)
+    app.use(path, controller.router)
 }
 
 app.use('*_', exceptionMiddleware)
-
-if (config.serverCertPath) {
-
-    const pfx = fs.readFileSync(config.serverCertPath);
-    const sslOptions = {
-        pfx,
-        passphrase: config.serverCertPassword,
-    };
-
-    const httpsServer = https.createServer(sslOptions, app);
-    httpsServer.listen(config.port, () => {
-        console.log(`OAuth Agent is listening on HTTPS port ${config.port}`);
-    });
-
-} else {
-
-    app.listen(config.port, function() {
-        console.log(`OAuth Agent is listening on HTTP port ${config.port}`)
-    })
-}
+app.listen(config.port, function() {
+    console.log(`OAuth Agent is listening on HTTP port ${config.port}`)
+})

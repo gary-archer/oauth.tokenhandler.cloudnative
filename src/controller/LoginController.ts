@@ -84,7 +84,7 @@ class LoginController {
 
             const cookiesToSet = getCookiesForTokenResponse(tokenResponse, config, true)
             res.set('Set-Cookie', cookiesToSet)
-            
+
             isLoggedIn = true
 
         } else {

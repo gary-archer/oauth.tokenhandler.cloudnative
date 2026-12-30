@@ -1,0 +1,53 @@
+_format_version: '3.0'
+_transform: true
+
+services:
+
+- name: oauth-agent
+  url: http://oauthagent-internal:8000/oauth-agent
+  routes:
+  - name: oauth-agent-api-route
+    hosts:
+    - bfflocal.authsamples-dev.com
+    paths:
+    - /oauth-agent
+
+- name: finalapi
+  url: https://api.authsamples-dev.com:446/investments
+  routes:
+  - name: finalapi-route
+    hosts:
+    - bfflocal.authsamples-dev.com
+    paths:
+    - /investments
+  plugins:
+  - name: cors
+    config:
+      origins:
+      - https://www.authsamples-dev.com
+      credentials: true
+      max_age: 86400
+  - name: oauth-proxy
+    config:
+      encryption_key: "a32c4c1ba0b1b8271d3800a63654de856fced07d02b758ed37e74a87a4ce4cc3"
+      cookie_name_prefix: authsamples
+
+- name: oauthuserinfo
+  url: https://login.authsamples.com/oauth2/userInfo
+  routes:
+  - name: oauthuserinfo-route
+    hosts:
+    - bfflocal.authsamples-dev.com
+    paths:
+    - /oauthuserinfo
+  plugins:
+  - name: cors
+    config:
+      origins:
+      - https://www.authsamples-dev.com
+      credentials: true
+      max_age: 86400
+  - name: oauth-proxy
+    config:
+      encryption_key: "a32c4c1ba0b1b8271d3800a63654de856fced07d02b758ed37e74a87a4ce4cc3"
+      cookie_name_prefix: authsamples

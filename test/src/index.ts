@@ -7,7 +7,7 @@ const TEST_PASSWORD = 'GuestPassword1';
 const WEB_BASE_URL = 'https://www.authsamples-dev.com';
 
 // Point to a local or deployed token handler
-const OAUTH_AGENT_BASE_URL = 'https://bfflocal.authsamples-dev.com:446/oauth-agent';
+const OAUTH_AGENT_BASE_URL = 'https://bfflocal.authsamples-dev.com:444/oauth-agent';
 const API_BASE_URL = 'https://bfflocal.authsamples-dev.com:444';
 
 /*

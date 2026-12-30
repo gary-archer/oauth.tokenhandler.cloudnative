@@ -5,13 +5,10 @@ The token handler provides cookie-secured API entry points for an SPA that run o
 ## Architecture
 
 The token handler runs in cloud native deployments.  
-It consists of a utility OAuth Agent API and an OAuth Proxy that runs as an API gateway plugin:
-
-![SPA Architecture](./images/spa-architecture.png)
-
+It consists of a utility OAuth Agent API and an OAuth Proxy that runs as an API gateway plugin.
 The token handler has minimal impact on the performance of API requests:
 
-- The SPA makes OAuth requests to the OAuth Agent via the API gateway.
+- The SPA calls the authorization server via the OAuth Agent, which runs behind the API gateway.
 - The SPA makes API requests via the API gateway, which runs the OAuth Proxy plugin.
 
 ## Local Development Quick Start

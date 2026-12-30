@@ -20,21 +20,20 @@ export const config: OAuthAgentConfiguration = {
     
     // Host settings
     port: process.env.PORT || '',
-    endpointsPrefix: '/oauth-agent',
-    serverCertPath: process.env.SERVER_CERT_P12_PATH || '',
-    serverCertPassword: process.env.SERVER_CERT_P12_PASSWORD || '',
 
     // Client settings
     clientID: process.env.CLIENT_ID || '',
     clientSecret: process.env.CLIENT_SECRET || '',
     redirectUri: process.env.REDIRECT_URI || '',
     postLogoutRedirectURI: process.env.POST_LOGOUT_REDIRECT_URI || '',
+    resource: process.env.RESOURCE || '',
     scope: process.env.SCOPE || '',
 
     // Cookie related settings
     cookieNamePrefix: process.env.COOKIE_NAME_PREFIX || '',
     encKey: process.env.COOKIE_ENCRYPTION_KEY || '',
     trustedWebOrigin: process.env.TRUSTED_WEB_ORIGIN || '',
+    oauthAgentCookieBasePath: process.env.OAUTH_AGENT_COOKIE_BASE_PATH || '',
     apiCookieBasePath: process.env.API_COOKIE_BASE_PATH || '',
 
     // Authorization Server settings

@@ -18,15 +18,13 @@ export default class OAuthAgentConfiguration {
 
     // Host settings
     public port: string
-    public endpointsPrefix: string
-    public serverCertPath: string
-    public serverCertPassword: string
     
     // Client Configuration
     public clientID: string
     public clientSecret: string
     public redirectUri: string
     public postLogoutRedirectURI: string
+    public resource: string
     public scope: string
 
     // Authorization Server settings
@@ -41,17 +39,16 @@ export default class OAuthAgentConfiguration {
     public cookieNamePrefix: string
     public encKey: string
     public trustedWebOrigin: string
+    public oauthAgentCookieBasePath: string
     public apiCookieBasePath: string
 
     constructor(
         port: string,
-        endpointsPrefix: string,
-        serverCertPath: string,
-        serverCertPassword: string,
         clientID: string,
         clientSecret: string,
         redirectUri: string,
         postLogoutRedirectURI: string,
+        resource: string,
         scope: string,
         issuer: string,
         authorizeEndpoint: string,
@@ -62,22 +59,22 @@ export default class OAuthAgentConfiguration {
         cookieNamePrefix: string,
         encKey: string,
         trustedWebOrigin: string,
+        oauthAgentCookieBasePath: string,
         apiCookieBasePath: string) {
 
         this.port = port
-        this.endpointsPrefix = endpointsPrefix
-        this.serverCertPath = serverCertPath
-        this.serverCertPassword = serverCertPassword
 
         this.clientID = clientID
         this.clientSecret = clientSecret
         this.redirectUri = redirectUri
         this.postLogoutRedirectURI = postLogoutRedirectURI
+        this.resource = resource
         this.scope = scope
 
         this.cookieNamePrefix = cookieNamePrefix ? cookieNamePrefix : "oauthagent"
         this.encKey = encKey
         this.trustedWebOrigin = trustedWebOrigin
+        this.oauthAgentCookieBasePath = oauthAgentCookieBasePath
         this.apiCookieBasePath = apiCookieBasePath
 
         this.issuer = issuer

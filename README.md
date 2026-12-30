@@ -43,13 +43,13 @@ Some clients may need to configure [HTTPS Trust](https://github.com/gary-archer/
 
 ### Develop the Token Handler
 
-Run the OAuth Agent utility API, with an API gateway that runs the OAuth Proxy plugin:
+Run the OAuth Agent utility API locally, with an API gateway that runs the OAuth Proxy plugin:
 
 ```bash
 ./start.sh
 ```
 
-Then run the following command to call endpoints and test the cookie lifecycle:
+Then tests the OAuth token and cookie lifecycle:
 
 ```bash
 npm test
@@ -71,7 +71,7 @@ export DOCKERTOKENHANDLER=true
 ./start.sh
 ```
 
-Then run the following command to test the deployed system:
+Then test the fully deployed system:
 
 ```bash
 npm test

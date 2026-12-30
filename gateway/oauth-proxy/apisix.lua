@@ -12,7 +12,7 @@ local schema = {
         cookie_name_prefix = {
             type = "string",
             minLength = 1,
-            maxLength = 10
+            maxLength = 20
         }
     },
     required = {

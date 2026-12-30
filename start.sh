@@ -52,6 +52,10 @@ if [ "$DOCKERTOKENHANDLER" == 'true' ]; then
   # The API gateway routes to the OAuth agent using an internal Docker hostname
   #
   export OAUTH_AGENT_HOSTNAME='oauthagent'
+  ./gateway/start.sh
+  if [ $? -ne 0 ]; then
+    exit 1
+  fi
 
 else 
 
@@ -59,19 +63,17 @@ else
   # The API gateway routes to the OAuth agent using the host computer's hostname
   #
   export OAUTH_AGENT_HOSTNAME='host.docker.internal'
+  ./gateway/start.sh
+  if [ $? -ne 0 ]; then
+    exit 1
+  fi
   
   #
   # Load environment variables and run the OAuth agent for development
   #
   . ./oauthagent.env
   npx tsx src/server.ts
-
-fi
-
-#
-# Run the API gateway, which provides external HTTPS URLs for the SPA and test clients
-#
-./gateway/start.sh
-if [ $? -ne 0 ]; then
-  exit 1
+  if [ $? -ne 0 ]; then
+    exit 1
+  fi
 fi

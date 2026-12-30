@@ -6,7 +6,6 @@ services:
   apigateway:
     image: apache/apisix:3.21.0-debian
     hostname: apigateway
-    container: 
     extra_hosts:
       - host.docker.internal:host-gateway
     volumes:

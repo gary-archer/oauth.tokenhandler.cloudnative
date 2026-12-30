@@ -7,8 +7,8 @@ services:
   apigateway:
     image: apache/apisix:3.21.0-debian
     hostname: apigateway
-    extra_hosts:
-      - "${DOCKERTOKENHANDLER:+${OAUTH_AGENT_HOSTNAME}:host-gateway}"
+    #extra_hosts:
+    #  - "${DOCKERTOKENHANDLER:+${OAUTH_AGENT_HOSTNAME}:host-gateway}"
     volumes:
       - ./config.yaml:/usr/local/apisix/conf/config.yaml
       - ./apisix.yaml:/usr/local/apisix/conf/apisix.yaml

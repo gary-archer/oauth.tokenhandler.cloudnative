@@ -28,8 +28,8 @@ routes:
       cors:
         allow_origins: "https://www.authsamples-dev.com"
         allow_methods: "HEAD,GET,POST,PUT,PATCH,DELETE"
-        allow_headers: "content-type,authorization,token-handler-version,correlation-id"
-        allow_credentials: true
+        allow_headers: "content-type,token-handler-version,correlation-id"
+        allow_credential: true
         max_age: 86400
 
   #
@@ -51,8 +51,8 @@ routes:
       cors:
         allow_origins: "https://www.authsamples-dev.com"
         allow_methods: "HEAD,GET,POST,PUT,PATCH,DELETE"
-        allow_headers: "content-type,authorization,token-handler-version,correlation-id"
-        allow_credentials: true
+        allow_headers: "content-type,token-handler-version,correlation-id"
+        allow_credential: true
         max_age: 86400
       oauth-proxy:
         encryption_key: $env://COOKIE_ENCRYPTION_KEY
@@ -77,8 +77,8 @@ routes:
       cors:
         allow_origins: "https://www.authsamples-dev.com"
         allow_methods: "HEAD,GET,POST,PUT,PATCH,DELETE"
-        allow_headers: "content-type,authorization,token-handler-version,correlation-id"
-        allow_credentials: true
+        allow_headers: "content-type,token-handler-version,correlation-id"
+        allow_credential: true
         max_age: 86400
       oauth-proxy:
         encryption_key: $env://COOKIE_ENCRYPTION_KEY

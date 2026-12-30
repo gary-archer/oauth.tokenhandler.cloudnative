@@ -41,6 +41,10 @@ export function createAuthorizationRequest(config: OAuthAgentConfiguration, opti
         });
     }
 
+    if (config.resource) {
+        authorizationRequestUrl += "&resource=" + encodeURIComponent(config.resource)
+    }
+
     if (config.scope) {
         authorizationRequestUrl += "&scope=" + encodeURIComponent(config.scope)
     }

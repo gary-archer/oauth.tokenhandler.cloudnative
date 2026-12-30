@@ -11,18 +11,16 @@
   "scripts": {
     "start": "./start.sh",
     "test": "test/cookie-lifecycle.sh",
-    "buildRelease": "rm -rf dist && tsc"
+    "build": "rm -rf dist && tsc"
   },
   "dependencies": {
     "cookie": "^2.0.2",
     "cookie-parser": "^1.4.6",
-    "cors": "^2.8.6",
     "express": "^5.3.0",
     "jose": "^6.3.1"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.6",
-    "@types/cors": "^2.8.17",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",

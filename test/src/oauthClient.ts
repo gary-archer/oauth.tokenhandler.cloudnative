@@ -136,7 +136,6 @@ export class OAuthClient {
             headers: {
                 'accept': 'application/json',
                 'token-handler-version': '1',
-                'correlation-id': crypto.randomUUID(),
             }
         };
 
@@ -161,7 +160,7 @@ export class OAuthClient {
         // Report response errors
         if (!response.ok) {
 
-            const error = await response.json() as any;
+            const error = await response.text() as any;
             const code = error.code || 'general_error';
             const message = error.message || `Problem encountered calling ${url}`;
             throw new OAuthError(response.status, code, message);

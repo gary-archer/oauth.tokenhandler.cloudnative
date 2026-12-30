@@ -1,0 +1,87 @@
+#
+# Configure SSL wildcard certificates
+#
+ssls:
+  - id: wildcard-cert
+    cert: $env://SERVER_CERT
+    key: $env://SERVER_KEY
+    snis:
+      - "*.authsamples-dev.com"
+routes:
+
+  #
+  # Configure hostname based routing to the OAuth agent, which can run in Docker or on the host computer
+  #
+  - id: oauth-agent-route
+    hosts:
+      - bfflocal.authsamples-dev.com
+    uri: "/oauth-agent*"
+    upstream:
+      type: roundrobin
+      nodes:
+        "${{OAUTH_AGENT_HOSTNAME}}:8002": 1
+    plugins:
+      proxy-rewrite:
+        regex_uri:
+          - "^/oauth-agent/*(.*)"
+          - "/$1"
+      cors:
+        allow_origins: "https://www.authsamples-dev.com"
+        allow_methods: "HEAD,GET,POST,PUT,PATCH,DELETE"
+        allow_headers: "content-type,authorization,token-handler-version"
+        allow_credentials: true
+        max_age: 86400
+
+  #
+  # Configure hostname based routing to APIs on the host computer
+  #
+  - id: api-route
+    hosts:
+      - bfflocal.authsamples-dev.com
+    uri: "/investments*"
+    upstream:
+      type: roundrobin
+      nodes:
+        host.docker.internal:8000: 1
+    plugins:
+      proxy-rewrite:
+        regex_uri:
+          - "^/investments/*(.*)"
+          - "/$1"
+      cors:
+        allow_origins: "https://www.authsamples-dev.com"
+        allow_methods: "HEAD,GET,POST,PUT,PATCH,DELETE"
+        allow_headers: "content-type,authorization,token-handler-version"
+        allow_credentials: true
+        max_age: 86400
+      oauth-proxy:
+        encryption_key: $env://COOKIE_ENCRYPTION_KEY
+        cookie_name_prefix: authsamples
+
+  #
+  # Configure hostname based routing to the authorization server userinfo endpoint
+  #
+  - id: oauth-userinfo-route
+    hosts:
+      - bfflocal.authsamples-dev.com
+    uri: "/oauthuserinfo"
+    upstream:
+      type: roundrobin
+      scheme: https
+      pass_host: node
+      nodes:
+        login.authsamples.com:443: 1
+    plugins:
+      proxy-rewrite:
+        "uri": "/oauth2/userInfo"
+      cors:
+        allow_origins: "https://www.authsamples-dev.com"
+        allow_methods: "HEAD,GET,POST,PUT,PATCH,DELETE"
+        allow_headers: "content-type,authorization,token-handler-version"
+        allow_credentials: true
+        max_age: 86400
+      oauth-proxy:
+        encryption_key: $env://COOKIE_ENCRYPTION_KEY
+        cookie_name_prefix: authsamples
+
+#END

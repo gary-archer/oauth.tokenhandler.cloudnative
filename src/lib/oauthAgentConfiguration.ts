@@ -38,7 +38,6 @@ export default class OAuthAgentConfiguration {
     // Secure cookie and CORS configuration
     public cookieNamePrefix: string
     public encKey: string
-    public trustedWebOrigin: string
     public oauthAgentCookieBasePath: string
     public apiCookieBasePath: string
 
@@ -58,7 +57,6 @@ export default class OAuthAgentConfiguration {
         idTokenAlgorithm: string,
         cookieNamePrefix: string,
         encKey: string,
-        trustedWebOrigin: string,
         oauthAgentCookieBasePath: string,
         apiCookieBasePath: string) {
 
@@ -73,7 +71,6 @@ export default class OAuthAgentConfiguration {
 
         this.cookieNamePrefix = cookieNamePrefix ? cookieNamePrefix : "oauthagent"
         this.encKey = encKey
-        this.trustedWebOrigin = trustedWebOrigin
         this.oauthAgentCookieBasePath = oauthAgentCookieBasePath
         this.apiCookieBasePath = apiCookieBasePath
 

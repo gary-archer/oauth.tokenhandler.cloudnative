@@ -3,15 +3,27 @@
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 #
-# Generate a cookie encryption key
+# Install dependencies
 #
-export COOKIE_ENCRYPTION_KEY=$(openssl rand 32 | xxd -p -c 64)
+npm ci
+if [ $? -ne 0 ]; then
+  echo 'Problem encountered installing dependencies'
+  exit 1
+fi
 
 #
-# Set other environment variables
+# Create OpenSSL certificates for development if required
 #
-export PORT=8000
-export TRUSTED_WEB_ORIGIN='https://www.authsamples-dev.com'
+./certs/create.sh
+if [ $? -ne 0 ]; then
+  echo 'Problem encountered creating SSL certificates'
+  exit 1
+fi
+
+#
+# Set fixed environment variables
+#
+export PORT=8002
 export ISSUER='https://cognito-idp.eu-west-2.amazonaws.com/eu-west-2_CuhLeqiE9'
 export AUTHORIZE_ENDPOINT='https://login.authsamples.com/oauth2/authorize'
 export TOKEN_ENDPOINT='https://login.authsamples.com/oauth2/token'
@@ -31,34 +43,12 @@ export OAUTH_AGENT_COOKIE_BASE_PATH='/oauth-agent'
 export API_COOKIE_BASE_PATH='/'
 
 #
-# Install dependencies
+# Generate a cookie encryption key for each deployment
 #
-npm ci
-if [ $? -ne 0 ]; then
-  echo 'Problem encountered installing dependencies'
-  exit 1
-fi
+export COOKIE_ENCRYPTION_KEY=$(openssl rand 32 | xxd -p -c 64)
 
 #
-# Create OpenSSL certificates for development if required
-#
-./certs/create.sh
-if [ $? -ne 0 ]; then
-  echo 'Problem encountered creating SSL certificates'
-  exit 1
-fi
-
-#
-# Build the API gateway custom docker image
-#
-#docker build -f docker/kong/Dockerfile -t apigateway:latest .
-#if [ $? -ne 0 ]; then
-#  echo 'Problem encountered building the API Gateway docker image'
-#  exit 1
-#fi
-
-#
-# Run the API gateway, which enables HTTPS token handler URLs that tests call
+# Run the API gateway, which provides external HTTPS token handler URLs
 #
 ./gateway/start.sh
 if [ $? -ne 0 ]; then
@@ -66,6 +56,6 @@ if [ $? -ne 0 ]; then
 fi
 
 #
-# Then run the OAuth agent on port 8000
+# Then run the OAuth agent locally on port 8002
 #
 npx tsx src/server.ts

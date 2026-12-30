@@ -15,7 +15,6 @@
  */
 
 import express from 'express'
-import cors from 'cors'
 import cookieParser from 'cookie-parser'
 import { createRemoteJWKSet } from 'jose'
 import {
@@ -30,12 +29,6 @@ import loggingMiddleware from './middleware/loggingMiddleware.js'
 import exceptionMiddleware from './middleware/exceptionMiddleware.js'
 
 const app = express()
-const corsConfiguration = {
-    origin: config.trustedWebOrigin,
-    credentials: true,
-    maxAge: 86400,
-}
-app.use(cors(corsConfiguration))
 app.use(cookieParser())
 app.use('*_', express.json())
 app.use('*_', loggingMiddleware)

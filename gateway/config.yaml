@@ -1,5 +1,6 @@
 apisix:
   node_listen: []
+  extra_lua_path: "/usr/local/apisix/custom-plugins/?.lua"
   ssl:
     enable: true
     listen:
@@ -9,6 +10,11 @@ deployment:
   role: data_plane
   role_data_plane:
     config_provider: yaml
+
+plugins:
+  - proxy-rewrite
+  - cors
+  - oauth-proxy
 
 nginx_config:
   envs:

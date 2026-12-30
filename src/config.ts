@@ -32,7 +32,6 @@ export const config: OAuthAgentConfiguration = {
     // Cookie related settings
     cookieNamePrefix: process.env.COOKIE_NAME_PREFIX || '',
     encKey: process.env.COOKIE_ENCRYPTION_KEY || '',
-    trustedWebOrigin: process.env.TRUSTED_WEB_ORIGIN || '',
     oauthAgentCookieBasePath: process.env.OAUTH_AGENT_COOKIE_BASE_PATH || '',
     apiCookieBasePath: process.env.API_COOKIE_BASE_PATH || '',
 

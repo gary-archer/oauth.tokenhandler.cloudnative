@@ -34,7 +34,7 @@ fi
 #
 echo 'Waiting for OAuth agent endpoints to become available ...'
 WEB_ORIGIN='https://www.authsamples-dev.com'
-BASE_URL='http://localhost:8000'
+BASE_URL='http://localhost:8002'
 while [ "$(curl -k -s -X POST \
                 -H "origin:$WEB_ORIGIN" \
                 -H 'token-handler-version: 1' \

@@ -1,4 +1,8 @@
 services:
+  
+  #
+  # The API gateway always runs, to provide HTTPS backend for frontend URLs
+  #
   apigateway:
     image: apache/apisix:3.21.0-debian
     hostname: apigateway
@@ -7,8 +11,24 @@ services:
     volumes:
       - ./config.yaml:/usr/local/apisix/conf/config.yaml
       - ./apisix.yaml:/usr/local/apisix/conf/apisix.yaml
+      - ./oauth-proxy/apisix.lua:/usr/local/apisix/custom-plugins/apisix/plugins/oauth-proxy.lua
+      - ./oauth-proxy/access.lua:/usr/local/apisix/custom-plugins/apisix/plugins/oauth_proxy/access.lua
     environment:
       SERVER_CERT: ${SERVER_CERT}
       SERVER_KEY: ${SERVER_KEY}
+      COOKIE_ENCRYPTION_KEY: ${COOKIE_ENCRYPTION_KEY}
     ports:
       - 444:8444
+
+  #
+  # Under development, the OAuth agent runs locally, or it can run in Docker when required
+  #
+  oauthagent:
+    image: oauthagent:1.0
+    hostname: oauthagent
+    env_file:
+      - ./oauthagent/oauthagent.env
+    environment:
+      COOKIE_ENCRYPTION_KEY: "${COOKIE_ENCRYPTION_KEY}"
+    profiles:
+      - docker

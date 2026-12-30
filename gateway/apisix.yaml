@@ -8,6 +8,7 @@ ssls:
     snis:
       - "*.authsamples-dev.com"
 routes:
+
   #
   # Configure hostname based routing to the OAuth agent
   #
@@ -18,7 +19,7 @@ routes:
     upstream:
       type: roundrobin
       nodes:
-        host.docker.internal:8000: 1
+        host.docker.internal:8002: 1
     plugins:
       proxy-rewrite:
         regex_uri:
@@ -30,6 +31,32 @@ routes:
         allow_headers: "content-type,authorization,token-handler-version"
         allow_credentials: true
         max_age: 86400
+
+  #
+  # Configure hostname based routing to APIs
+  #
+  - id: api-route
+    hosts:
+      - bfflocal.authsamples-dev.com
+    uri: "/investments*"
+    upstream:
+      type: roundrobin
+      nodes:
+        host.docker.internal:8000: 1
+    plugins:
+      proxy-rewrite:
+        regex_uri:
+          - "^/investments/*(.*)"
+          - "/$1"
+      cors:
+        allow_origins: "https://www.authsamples-dev.com"
+        allow_methods: "HEAD,GET,POST,PUT,PATCH,DELETE"
+        allow_headers: "content-type,authorization,token-handler-version"
+        allow_credentials: true
+        max_age: 86400
+      oauth-proxy:
+        encryption_key: $env://COOKIE_ENCRYPTION_KEY
+        cookie_name_prefix: authsamples
 
   #
   # Configure hostname based routing to the authorization server userinfo endpoint
@@ -53,8 +80,8 @@ routes:
         allow_headers: "content-type,authorization,token-handler-version"
         allow_credentials: true
         max_age: 86400
-      #oauth-proxy:
-      #  encryption_key: $env://COOKIE_ENCRYPTION_KEY
-      #  cookie_name_prefix: authsamples
+      oauth-proxy:
+        encryption_key: $env://COOKIE_ENCRYPTION_KEY
+        cookie_name_prefix: authsamples
 
 #END

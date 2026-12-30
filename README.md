@@ -2,30 +2,32 @@
 
 The token handler provides cookie-secured API entry points for an SPA that run on a BFF domain.  
 
-## Architecture
-
-The token handler runs in cloud native deployments.  
-It consists of a utility OAuth Agent API and an OAuth Proxy that runs as an API gateway plugin.
-The token handler has minimal impact on the performance of API requests:
-
 - The SPA calls the authorization server via the OAuth Agent, which runs behind the API gateway.
 - The SPA makes API requests via the API gateway, which runs the OAuth Proxy plugin.
 
 ## Local Development Quick Start
 
 Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
-The token handler uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#real-world-oauth-development-urls) on a local computer.  
+The token handler uses  [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx)
+
+### Prerequisites
+
+Your local computer must have the following tools:
+
+- Node.js 26+
+- OpenSSL 3+
+- Docker and Docker Compose
 
 ### Administrator Setup
 
 You must use admin permissions to configure infrastructure before you run the code.  
-First, add DNS entries in your `/etc/hosts` file:
+First, add DNS entries to your `/etc/hosts` file:
 
 ```bash
 127.0.0.1 localhost bfflocal.authsamples-dev.com
 ```
 
-Make sure OpenSSL 3+ is installed, specify a secrets folder, then create development certificates:
+Then specify a secrets folder and create development certificates:
 
 ```bash
 export SECRETS_FOLDER="$HOME/secrets"
@@ -33,25 +35,18 @@ mkdir -p "$SECRETS_FOLDER"
 ./certs/create.sh
 ```
 
-You may need to configure [HTTPS Trust](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#configure-operating-system-trust) for the SSL root certificate at the following location:
+Some clients may need to configure [HTTPS Trust](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#configure-operating-system-trust) for the following SSL root certificate:
 
 ```text
 ./certs/authsamples-dev.ca.crt
 ```
 
-### Run the Token Handler for Development
+### Develop the Token Handler
 
 Run the OAuth Agent utility API, with an API gateway that runs the OAuth Proxy plugin:
 
 ```bash
-npm start
-```
-
-Install a UI test framework that can do browser logins:
-
-```bash
-npx playwright install-deps
-npx playwright install
+./start.sh
 ```
 
 Then run the following command to call endpoints and test the cookie lifecycle:
@@ -60,15 +55,24 @@ Then run the following command to call endpoints and test the cookie lifecycle:
 npm test
 ```
 
-Then run `docker compose down` to free resources.
+When prompted, install a UI test framework that can do browser logins:
+
+```bash
+npx playwright install-deps
+npx playwright install
+```
 
 ### Deploy the Token Handler
 
-Deploy the token handler to Docker with the following commands:
+Run both the OAuth Agent and API gateway in Docker:
 
 ```bash
-./docker/build.sh
-./docker/deploy.sh
-./docker/teardown.sh
+export DOCKERTOKENHANDLER=true
+./start.sh
 ```
 
+Then run the following command to test the deployed system:
+
+```bash
+npm test
+```

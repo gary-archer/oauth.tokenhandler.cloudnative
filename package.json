@@ -11,7 +11,7 @@
   "scripts": {
     "start": "./start.sh",
     "test": "test/cookie-lifecycle.sh",
-    "buildRelease": "rm -rf dist && tsc"
+    "build": "rm -rf dist && tsc"
   },
   "dependencies": {
     "cookie": "^2.0.2",

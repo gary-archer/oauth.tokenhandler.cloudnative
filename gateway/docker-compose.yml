@@ -1,13 +1,14 @@
 services:
   
   #
-  # The API gateway always runs, to provide HTTPS backend for frontend URLs
+  # The API gateway provides HTTPS backend for frontend URLs that the SPA connects to
+  # When the OAuth agent does not run in Docker, an extra host of host.docker.internal is configured
   #
   apigateway:
     image: apache/apisix:3.21.0-debian
     hostname: apigateway
     extra_hosts:
-      - host.docker.internal:host-gateway
+      - "${DOCKERTOKENHANDLER:+${OAUTH_AGENT_HOSTNAME}:host-gateway}"
     volumes:
       - ./config.yaml:/usr/local/apisix/conf/config.yaml
       - ./apisix.yaml:/usr/local/apisix/conf/apisix.yaml
@@ -17,18 +18,19 @@ services:
       SERVER_CERT: ${SERVER_CERT}
       SERVER_KEY: ${SERVER_KEY}
       COOKIE_ENCRYPTION_KEY: ${COOKIE_ENCRYPTION_KEY}
+      OAUTH_AGENT_HOSTNAME: ${OAUTH_AGENT_HOSTNAME}
     ports:
       - 444:8444
 
   #
-  # Under development, the OAuth agent runs locally, or it can run in Docker when required
+  # The OAuth agent is run for development by default, but can also be run in Docker
   #
   oauthagent:
     image: oauthagent:1.0
     hostname: oauthagent
     env_file:
-      - ./oauthagent/oauthagent.env
+      - ../oauthagent.env
     environment:
       COOKIE_ENCRYPTION_KEY: "${COOKIE_ENCRYPTION_KEY}"
     profiles:
-      - docker
+      - DOCKERTOKENHANDLER

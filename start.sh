@@ -21,41 +21,57 @@ if [ $? -ne 0 ]; then
 fi
 
 #
-# Set fixed environment variables
-#
-export PORT=8002
-export ISSUER='https://cognito-idp.eu-west-2.amazonaws.com/eu-west-2_CuhLeqiE9'
-export AUTHORIZE_ENDPOINT='https://login.authsamples.com/oauth2/authorize'
-export TOKEN_ENDPOINT='https://login.authsamples.com/oauth2/token'
-export LOGOUT_ENDPOINT='https://login.authsamples.com/logout'
-export JWKS_ENDPOINT='https://cognito-idp.eu-west-2.amazonaws.com/eu-west-2_CuhLeqiE9/.well-known/jwks.json'
-export ID_TOKEN_ALGORITHM='RS256'
-export CLIENT_ID='7q5pope8rki7okarj2u8l4in7o'
-export CLIENT_SECRET='1d18g4v05sesjkv161borl012j009l7ooktnfs10ph9p6nkbbfl9'
-export REDIRECT_URI='https://www.authsamples-dev.com/spa/callback'
-export POST_LOGOUT_REDIRECT_URI='https://www.authsamples-dev.com/spa/loggedout'
-export RESOURCE='https://api.authsamples.com'
-export SCOPE='openid profile https://api.authsamples.com/investments'
-export COOKIE_NAME_PREFIX='authsamples'
-export SERVER_CERT_P12_PATH='./certs/authsamples-dev.ssl.p12'
-export SERVER_CERT_P12_PASSWORD='Password1'
-export OAUTH_AGENT_COOKIE_BASE_PATH='/oauth-agent'
-export API_COOKIE_BASE_PATH='/'
-
-#
 # Generate a cookie encryption key for each deployment
 #
 export COOKIE_ENCRYPTION_KEY=$(openssl rand 32 | xxd -p -c 64)
 
 #
-# Run the API gateway, which provides external HTTPS token handler URLs
+# Check whether to run 
+#
+if [ "$DOCKERTOKENHANDLER" == 'true' ]; then
+
+  #
+  # Build OAuth agent JavaScript code to the dist folder
+  #
+  npm run build
+  if [ $? -ne 0 ]; then
+    echo 'Problem encountered building Node.js code'
+    exit 1
+  fi
+
+  #
+  # Build the docker image for the OAuth Agent
+  #
+  docker build -t oauthagent:1.0 .
+  if [ $? -ne 0 ]; then
+    echo 'Problem encountered building the OAuth Agent docker image'
+    exit 1
+  fi
+
+  #
+  # The API gateway routes to the OAuth agent using an internal Docker hostname
+  #
+  export OAUTH_AGENT_HOSTNAME='oauthagent'
+
+else 
+
+  #
+  # The API gateway routes to the OAuth agent using the host computer's hostname
+  #
+  export OAUTH_AGENT_HOSTNAME='host.docker.internal'
+  
+  #
+  # Load environment variables and run the OAuth agent for development
+  #
+  . ./oauthagent.env
+  npx tsx src/server.ts
+
+fi
+
+#
+# Run the API gateway, which provides external HTTPS URLs for the SPA and test clients
 #
 ./gateway/start.sh
 if [ $? -ne 0 ]; then
   exit 1
 fi
-
-#
-# Then run the OAuth agent locally on port 8002
-#
-npx tsx src/server.ts

@@ -10,7 +10,7 @@ ssls:
 routes:
 
   #
-  # Configure hostname based routing to the OAuth agent
+  # Configure hostname based routing to the OAuth agent, which can run in Docker or on the host computer
   #
   - id: oauth-agent-route
     hosts:
@@ -19,7 +19,7 @@ routes:
     upstream:
       type: roundrobin
       nodes:
-        host.docker.internal:8002: 1
+        "${{OAUTH_AGENT_HOSTNAME}}:8002": 1
     plugins:
       proxy-rewrite:
         regex_uri:
@@ -33,7 +33,7 @@ routes:
         max_age: 86400
 
   #
-  # Configure hostname based routing to APIs
+  # Configure hostname based routing to APIs on the host computer
   #
   - id: api-route
     hosts:

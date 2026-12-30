@@ -39,13 +39,7 @@ You may need to configure [HTTPS Trust](https://github.com/gary-archer/oauth.blo
 ./certs/authsamples-dev.ca.crt
 ```
 
-Ensure that Node.js 26+ is installed, then grant it access to listen on port 443:
-
-```bash
-sudo setcap 'cap_net_bind_service=+ep' $(which node)
-```
-
-### Run the Token Handler
+### Run the Token Handler for Development
 
 Run the OAuth Agent utility API, with an API gateway that runs the OAuth Proxy plugin:
 

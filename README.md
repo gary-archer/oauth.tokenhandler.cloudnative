@@ -5,6 +5,8 @@ The token handler provides cookie-secured API entry points for an SPA that run o
 - The SPA calls the authorization server via the OAuth Agent, which runs behind the API gateway.
 - The SPA makes API requests via the API gateway, which runs the OAuth Proxy plugin.
 
+Adapted from the original Curity [oauth-agent-node-express](https://github.com/curityio/oauth-agent-node-express) repository.
+
 ## Local Development Quick Start
 
 Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  

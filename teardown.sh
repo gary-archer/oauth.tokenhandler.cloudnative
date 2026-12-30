@@ -12,4 +12,4 @@ export SERVER_KEY='x'
 export COOKIE_ENCRYPTION_KEY='x'
 
 cd gateway
-docker compose down
+docker compose --project-name tokenhandler down

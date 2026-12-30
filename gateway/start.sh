@@ -24,8 +24,8 @@ fi
 #
 # Deploy the API gateway to Docker, and optionally the OAuth Agent
 #
-docker compose down 2>/dev/null
-docker compose --profile "$PROFILE" up --force-recreate --detach
+docker compose --project-name tokenhandler down 2>/dev/null
+docker compose --project-name tokenhandler --profile "$PROFILE" up --force-recreate --detach
 if [ $? -ne 0 ]; then
   echo 'Problem encountered running the Docker deployment'
   exit 1

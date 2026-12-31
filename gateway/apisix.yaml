@@ -33,9 +33,10 @@ routes:
         max_age: 86400
 
   #
-  # Configure hostname based routing to APIs on the host computer
+  # A web route to the API running on the host computer, using the backend for frontend internet URL
+  # This route handles web specific security so that the API does not have to
   #
-  - id: api-route
+  - id: web-api-route
     hosts:
       - bfflocal.authsamples-dev.com
     uri: "/investments*"
@@ -57,6 +58,23 @@ routes:
       oauth-proxy:
         encryption_key: $env://COOKIE_ENCRYPTION_KEY
         cookie_name_prefix: authsamples
+
+  #
+  # A non-web route to the same API, using the API's internet URL
+  #
+  - id: api-route
+    hosts:
+      - api.authsamples-dev.com
+    uri: "/investments*"
+    upstream:
+      type: roundrobin
+      nodes:
+        host.docker.internal:8000: 1
+    plugins:
+      proxy-rewrite:
+        regex_uri:
+          - "^/investments/*(.*)"
+          - "/$1"
 
   #
   # Configure hostname based routing to the authorization server userinfo endpoint

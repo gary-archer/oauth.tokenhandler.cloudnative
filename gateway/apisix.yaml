@@ -7,6 +7,7 @@ ssls:
     key: $env://SERVER_KEY
     snis:
       - "*.authsamples-dev.com"
+
 routes:
 
   #
@@ -33,7 +34,7 @@ routes:
         max_age: 86400
 
   #
-  # A web route to the API running on the host computer, using the backend for frontend internet URL
+  # A web route to the API running on the host computer, using the backend for frontend public URL
   # This route handles web specific security so that the API does not have to
   #
   - id: web-api-route
@@ -60,7 +61,7 @@ routes:
         cookie_name_prefix: authsamples
 
   #
-  # A non-web route to the same API, using the API's internet URL
+  # A non-web route to the same API, using the API's public URL
   #
   - id: api-route
     hosts:

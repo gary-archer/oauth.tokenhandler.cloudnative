@@ -48,6 +48,10 @@ async function getTokenEndpointResponse(config: OAuthAgentConfiguration, code: s
         body.append('code', code);
         body.append('code_verifier', parsedTempLoginData.codeVerifier);
 
+        if (config.resource) {
+            body.append('resource', config.resource);
+        }
+
         const res = await fetch(
             config.tokenEndpoint,
             {

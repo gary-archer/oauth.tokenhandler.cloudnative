@@ -51,7 +51,7 @@ Run the OAuth Agent utility API locally, with an API gateway that runs the OAuth
 ./start.sh
 ```
 
-Then tests the OAuth token and cookie lifecycle:
+Then test the OAuth token and cookie lifecycle:
 
 ```bash
 npm test

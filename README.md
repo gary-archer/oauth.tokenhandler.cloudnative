@@ -1,16 +1,16 @@
 # Cloud Native Token Handler
 
-The token handler provides cookie-secured API entry points for an SPA that run on a BFF domain.  
+The token handler provides cookie-secured API entry points for an SPA that run on a BFF domain:
 
 - The SPA calls the authorization server via the OAuth Agent, which runs behind the API gateway.
 - The SPA makes API requests via the API gateway, which runs the OAuth Proxy plugin.
 
-Adapted from the original Curity [oauth-agent-node-express](https://github.com/curityio/oauth-agent-node-express) repository.
+This deployment was adapted from the original Curity [oauth-agent-node-express](https://github.com/curityio/oauth-agent-node-express) example.
 
 ## Local Development Quick Start
 
 Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
-The token handler uses  [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx)
+The token handler uses  [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx).  
 
 ### Prerequisites
 

@@ -53,7 +53,7 @@ routes:
       cors:
         allow_origins: "https://www.authsamples-dev.com"
         allow_methods: "HEAD,GET,POST,PUT,PATCH,DELETE"
-        allow_headers: "content-type,token-handler-version,correlation-id"
+        allow_headers: "content-type,token-handler-version,correlation-id,api-exception-simulation"
         allow_credential: true
         max_age: 86400
       oauth-proxy:
@@ -96,7 +96,7 @@ routes:
       cors:
         allow_origins: "https://www.authsamples-dev.com"
         allow_methods: "HEAD,GET,POST,PUT,PATCH,DELETE"
-        allow_headers: "content-type,token-handler-version,correlation-id"
+        allow_headers: "content-type,token-handler-version,correlation-id,api-exception-simulation"
         allow_credential: true
         max_age: 86400
       oauth-proxy:

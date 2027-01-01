@@ -10,7 +10,7 @@ This deployment was adapted from the original Curity [oauth-agent-node-express](
 ## Local Development Quick Start
 
 Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
-The token handler uses  [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx).  
+The token handler uses  [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-domain-setup.mdx).  
 
 ### Prerequisites
 

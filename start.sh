@@ -24,10 +24,6 @@ fi
 # Generate a cookie encryption key for each deployment
 #
 export COOKIE_ENCRYPTION_KEY=$(openssl rand 32 | xxd -p -c 64)
-
-#
-# Check whether to run 
-#
 if [ "$DOCKERTOKENHANDLER" == 'true' ]; then
 
   #
@@ -49,7 +45,7 @@ if [ "$DOCKERTOKENHANDLER" == 'true' ]; then
   fi
 
   #
-  # The API gateway routes to the OAuth agent using an internal Docker hostname
+  # Run the API gateway and OAuth agent in Docker
   #
   export OAUTH_AGENT_HOSTNAME='oauthagent'
   ./gateway/start.sh
@@ -60,7 +56,7 @@ if [ "$DOCKERTOKENHANDLER" == 'true' ]; then
 else 
 
   #
-  # The API gateway routes to the OAuth agent using the host computer's hostname
+  # Otherwise, run only the the API gateway in Docker
   #
   export OAUTH_AGENT_HOSTNAME='host.docker.internal'
   ./gateway/start.sh
@@ -69,7 +65,7 @@ else
   fi
   
   #
-  # Load environment variables and run the OAuth agent for development
+  # Run the OAuth Agent on port 8002 on the host computer
   #
   . ./oauthagent.env
   npx tsx src/server.ts

@@ -64,6 +64,12 @@ npx playwright install-deps
 npx playwright install
 ```
 
+When finished testing, free local resources:
+
+```bash
+./teardown.sh
+```
+
 ### Deploy the Token Handler
 
 Run both the OAuth Agent and API gateway in Docker:
